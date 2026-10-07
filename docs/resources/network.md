@@ -3,12 +3,12 @@
 page_title: "avxcloud_network Resource - avxcloud"
 subcategory: ""
 description: |-
-  
+  Registers a Cloud Service Provider network (VPC/VNet) with Aviatrix Cloud so that its traffic can be inspected or managed. A CSP network should only be registered once with Aviatrix Cloud.
 ---
 
 # avxcloud_network (Resource)
 
-
+Registers a Cloud Service Provider network (VPC/VNet) with Aviatrix Cloud so that its traffic can be inspected or managed. A CSP network should only be registered once with Aviatrix Cloud.
 
 
 
@@ -17,41 +17,41 @@ description: |-
 
 ### Required
 
-- `cloud_account` (String)
+- `cloud_account` (String) Name of the cloud account that contains this network.
 - `fabric` (String) Parent fabric resource name
-- `performance_class` (String)
+- `performance_class` (String) Performance class of the network. Determines the capacity of the network infrastructure. If not specified, the default performance class is SMALL. One of `NETWORK_PERFORMANCE_CLASS_LARGE`, `NETWORK_PERFORMANCE_CLASS_MEDIUM`, `NETWORK_PERFORMANCE_CLASS_SMALL`, `NETWORK_PERFORMANCE_CLASS_XLARGE`, `NETWORK_PERFORMANCE_CLASS_XSMALL`, `NETWORK_PERFORMANCE_CLASS_XXLARGE`.
 
 ### Optional
 
-- `aws` (Attributes) (see [below for nested schema](#nestedatt--aws))
-- `azure` (Attributes) (see [below for nested schema](#nestedatt--azure))
-- `cloud_resource_tags` (Map of String)
-- `display_name` (String)
-- `gcp` (Attributes) (see [below for nested schema](#nestedatt--gcp))
-- `tags` (Map of String)
+- `aws` (Attributes) AWS Network Details. Associates an AWS network (VPC) with this network resource. Conflicts with `azure`, `gcp`. (see [below for nested schema](#nestedatt--aws))
+- `azure` (Attributes) Azure Network Details. Associates an Azure network (VNet) with this network resource. Conflicts with `aws`, `gcp`. (see [below for nested schema](#nestedatt--azure))
+- `cloud_resource_tags` (Map of String) Optional tags to apply to cloud resources created for this network.
+- `display_name` (String) Optional display name for this network.
+- `gcp` (Attributes) GCP Network Details. Associates a GCP network (VPC) with this network resource. Conflicts with `aws`, `azure`. (see [below for nested schema](#nestedatt--gcp))
+- `tags` (Map of String) Optional tags for this resource.
 
 ### Read-Only
 
-- `name` (String)
+- `name` (String) Name of this network within Aviatrix Cloud. Values are of the form `fabrics/{fabric}/networks/{network}`. The `network` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.
 
 <a id="nestedatt--aws"></a>
 ### Nested Schema for `aws`
 
 Required:
 
-- `subnets` (Attributes List) (see [below for nested schema](#nestedatt--aws--subnets))
-- `vpc_id` (String)
+- `subnets` (Attributes List) AWS subnet details. The specified subnets will receive gateways for monitoring or inspection. (see [below for nested schema](#nestedatt--aws--subnets))
+- `vpc_id` (String) AWS VPC ID. E.g. `vpc-0123456789abcdef0`.
 
 <a id="nestedatt--aws--subnets"></a>
 ### Nested Schema for `aws.subnets`
 
 Required:
 
-- `public_subnet_id` (String)
+- `public_subnet_id` (String) AWS subnet ID. E.g. `subnet-0123456789abcdef0`.
 
 Optional:
 
-- `eip` (String)
+- `eip` (String) Optional IP address of existing Elastic IP resource to assign to gateway in this subnet. E.g. `1.2.3.4`. One will be generated if unset.
 
 
 
@@ -60,19 +60,19 @@ Optional:
 
 Required:
 
-- `subnets` (Attributes List) (see [below for nested schema](#nestedatt--azure--subnets))
-- `vnet_id` (String)
+- `subnets` (Attributes List) Azure subnet details. The specified subnets will receive gateways for monitoring or inspection. (see [below for nested schema](#nestedatt--azure--subnets))
+- `vnet_id` (String) Azure VNet ID. E.g. `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}`.
 
 <a id="nestedatt--azure--subnets"></a>
 ### Nested Schema for `azure.subnets`
 
 Required:
 
-- `public_subnet_id` (String)
+- `public_subnet_id` (String) Azure subnet ID. E.g. `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}/subnets/{subnet-name}`.
 
 Optional:
 
-- `availability_zone` (String)
+- `availability_zone` (String) Azure availability zone. E.g. `1`.
 
 
 
@@ -81,13 +81,13 @@ Optional:
 
 Required:
 
-- `subnets` (Attributes List) (see [below for nested schema](#nestedatt--gcp--subnets))
-- `vpc_id` (String)
+- `subnets` (Attributes List) GCP Subnet Details. The specified subnets will receive gateways for monitoring or inspection. (see [below for nested schema](#nestedatt--gcp--subnets))
+- `vpc_id` (String) GCP VPC ID. E.g. `projects/myproject/global/networks/mynetwork`.
 
 <a id="nestedatt--gcp--subnets"></a>
 ### Nested Schema for `gcp.subnets`
 
 Required:
 
-- `availability_zone` (String)
-- `public_subnet_id` (String)
+- `availability_zone` (String) GCP availability zone. E.g. `us-central1-a`.
+- `public_subnet_id` (String) GCP subnet ID specified in the cloud provider format. E.g. `projects/myproject/regions/us-central1/subnetworks/mysubnet`.

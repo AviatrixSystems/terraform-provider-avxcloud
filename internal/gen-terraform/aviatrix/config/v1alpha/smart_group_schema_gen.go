@@ -66,19 +66,19 @@ type SmartGroupVPCMatch struct {
 func SmartGroupKubernetesPodMatchAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"cluster_id": schema.StringAttribute{
-			Description: "",
+			Description: "The ID of the Kubernetes cluster containing the pods.",
 			Optional:    true,
 		},
 		"namespace": schema.StringAttribute{
-			Description: "",
+			Description: "The Kubernetes namespace containing the pods.",
 			Optional:    true,
 		},
 		"service": schema.StringAttribute{
-			Description: "",
+			Description: "The name of the Kubernetes service that is fronting the pods. If specified, the load balancer IP will be selected as well as the pod IPs for any pods which are backends for this service.",
 			Optional:    true,
 		},
 		"labels": schema.MapAttribute{
-			Description: "",
+			Description: "Labels for selecting both services and pods. If non-empty, will select the pod IPs for any matching pods as well as the load balancer IPs for any matching services.",
 			Optional:    true,
 			ElementType: types.StringType,
 		},
@@ -87,30 +87,30 @@ func SmartGroupKubernetesPodMatchAttributes() map[string]schema.Attribute {
 func SmartGroupMatchAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"cidr": schema.StringAttribute{
-			Description: "",
+			Description: "Defines a match for resources that contain IPs within the specified CIDR range. Conflicts with `fqdn`, `pod`, `subnet`, `vm`, `vpc`.",
 			Optional:    true,
 		},
 		"fqdn": schema.StringAttribute{
-			Description: "",
+			Description: "Defines a match for resources that are resolved by the specified fully-qualified domain name (FQDN). Conflicts with `cidr`, `pod`, `subnet`, `vm`, `vpc`.",
 			Optional:    true,
 		},
 		"vm": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Defines matching criteria for VMs. Matching a VM ultimately results in selection of the IP address. In order for a VM to match, it must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `pod`, `subnet`, `vpc`.",
 			Optional:    true,
 			Attributes:  SmartGroupVMMatchAttributes(),
 		},
 		"vpc": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Defines matching criteria for VPCs. Matching a VPC ultimately results in selection of the CIDR range. In order for a VPC to match, it must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `pod`, `subnet`, `vm`.",
 			Optional:    true,
 			Attributes:  SmartGroupVPCMatchAttributes(),
 		},
 		"subnet": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Defines matching criteria for subnets. Matching a subnet ultimately results in selection of the CIDR range. In order for a subnet to match, it must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `pod`, `vm`, `vpc`.",
 			Optional:    true,
 			Attributes:  SmartGroupSubnetMatchAttributes(),
 		},
 		"pod": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Defines matching criteria for Kubernetes pods. Matching a pod ultimately results in selection of the pod IP address as well as the load balancer IP for the service. In order for pods/services to match, they must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `subnet`, `vm`, `vpc`.",
 			Optional:    true,
 			Attributes:  SmartGroupKubernetesPodMatchAttributes(),
 		},
@@ -119,7 +119,7 @@ func SmartGroupMatchAttributes() map[string]schema.Attribute {
 func SmartGroupSelectorAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"match": schema.ListNestedAttribute{
-			Description: "",
+			Description: "List of match expressions. A rule is considered to be selected if it matches any expression (logical OR).",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: SmartGroupMatchAttributes(),
@@ -130,19 +130,19 @@ func SmartGroupSelectorAttributes() map[string]schema.Attribute {
 func SmartGroupSubnetMatchAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"name": schema.StringAttribute{
-			Description: "",
+			Description: "The name of the subnet to match.",
 			Optional:    true,
 		},
 		"cloud_account": schema.StringAttribute{
-			Description: "",
+			Description: "The name of the cloud account that contains the subnets. Must be of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`.",
 			Optional:    true,
 		},
 		"region": schema.StringAttribute{
-			Description: "",
+			Description: "Region of the subnets to match.",
 			Optional:    true,
 		},
 		"tags": schema.MapAttribute{
-			Description: "",
+			Description: "CSP tags or labels of the subnets to be matched.",
 			Optional:    true,
 			ElementType: types.StringType,
 		},
@@ -151,19 +151,19 @@ func SmartGroupSubnetMatchAttributes() map[string]schema.Attribute {
 func SmartGroupVMMatchAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"name": schema.StringAttribute{
-			Description: "",
+			Description: "The name of a VM to match.",
 			Optional:    true,
 		},
 		"cloud_account": schema.StringAttribute{
-			Description: "",
+			Description: "The name of the cloud account that contains the VMs. Must be of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`.",
 			Optional:    true,
 		},
 		"region": schema.StringAttribute{
-			Description: "",
+			Description: "Region of the VMs to match.",
 			Optional:    true,
 		},
 		"tags": schema.MapAttribute{
-			Description: "",
+			Description: "CSP tags or labels of the VMs to be matched.",
 			Optional:    true,
 			ElementType: types.StringType,
 		},
@@ -172,19 +172,19 @@ func SmartGroupVMMatchAttributes() map[string]schema.Attribute {
 func SmartGroupVPCMatchAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"name": schema.StringAttribute{
-			Description: "",
+			Description: "The name of the VPC to match.",
 			Optional:    true,
 		},
 		"cloud_account": schema.StringAttribute{
-			Description: "",
+			Description: "The name of the cloud account that contains the VPCs. Must be of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`.",
 			Optional:    true,
 		},
 		"region": schema.StringAttribute{
-			Description: "",
+			Description: "Region of the VPC to match.",
 			Optional:    true,
 		},
 		"tags": schema.MapAttribute{
-			Description: "",
+			Description: "CSP tags or labels of the VPCs to be matched.",
 			Optional:    true,
 			ElementType: types.StringType,
 		},
@@ -193,14 +193,14 @@ func SmartGroupVPCMatchAttributes() map[string]schema.Attribute {
 
 func SmartGroupSchema() schema.Schema {
 	return schema.Schema{
-		Description: "",
+		Description: "Defines a group of cloud resources (e.g. VMs, VPCs, subnets) that are used to select the source or destination of a firewall rules.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
 			},
 			"name": schema.StringAttribute{
-				Description: "",
+				Description: "Name of this resource within Aviatrix Cloud. Generated.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -208,16 +208,16 @@ func SmartGroupSchema() schema.Schema {
 				},
 			},
 			"display_name": schema.StringAttribute{
-				Description: "",
+				Description: "Display name for this resource.",
 				Required:    true,
 			},
 			"selector": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "Traffic selector.",
 				Required:    true,
 				Attributes:  SmartGroupSelectorAttributes(),
 			},
 			"system_resource": schema.BoolAttribute{
-				Description: "",
+				Description: "Whether this smart group is a system resource. System resources are not user editable.",
 				Computed:    true,
 			},
 		},

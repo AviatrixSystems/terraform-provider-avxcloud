@@ -3,12 +3,12 @@
 page_title: "avxcloud_network_inspection Resource - avxcloud"
 subcategory: ""
 description: |-
-  
+  Configures routing for the specified network so that the traffic can be inspected.
 ---
 
 # avxcloud_network_inspection (Resource)
 
-
+Configures routing for the specified network so that the traffic can be inspected.
 
 
 
@@ -18,24 +18,24 @@ description: |-
 ### Required
 
 - `fabric` (String) Parent fabric resource name
-- `network` (String)
+- `network` (String) Name of the network resource to configure.
 
 ### Optional
 
-- `aws_east_west` (Attributes) (see [below for nested schema](#nestedatt--aws_east_west))
-- `egress` (Attributes) (see [below for nested schema](#nestedatt--egress))
+- `aws_east_west` (Attributes) AWS-specific east-west inspection settings. (see [below for nested schema](#nestedatt--aws_east_west))
+- `egress` (Attributes) Egress settings for this network. (see [below for nested schema](#nestedatt--egress))
 
 ### Read-Only
 
-- `name` (String)
+- `name` (String) Name of this resource. Values are of the form `fabrics/{fabric}/networkInspections/{network_inspection}`. The `network_inspection` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.
 
 <a id="nestedatt--aws_east_west"></a>
 ### Nested Schema for `aws_east_west`
 
 Optional:
 
-- `route_table_ids` (List of String)
-- `scope` (String)
+- `route_table_ids` (List of String) Route table IDs to be inspected when using selected inspection scope.
+- `scope` (String) Configures the scope of traffic inspection. One of `SCOPE_SELECTED`.
 
 
 <a id="nestedatt--egress"></a>
@@ -43,5 +43,5 @@ Optional:
 
 Optional:
 
-- `enabled` (Boolean)
-- `private_route_table_ids` (List of String)
+- `enabled` (Boolean) Enable egress inspection. You should disable any cloud-native NAT for the network before enabling this feature.
+- `private_route_table_ids` (List of String) Specifies the CSP route table IDs that will be inspected. Required for Azure VNets when enabling egress inspection. Has no effect for other CSPs.

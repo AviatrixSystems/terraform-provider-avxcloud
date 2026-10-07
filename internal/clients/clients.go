@@ -32,8 +32,8 @@ type ClientGetter interface {
 	configtf.NetworkInspectionClientGetter
 	configtf.SmartGroupClientGetter
 	configtf.WebGroupClientGetter
-	configtf.DcfPolicyBlockClientGetter
-	configtf.DcfPolicyListClientGetter
+	configtf.DcfPolicyGroupClientGetter
+	configtf.DcfRulesetClientGetter
 }
 
 var _ ClientGetter = &Clients{}
@@ -63,12 +63,12 @@ func (c *Clients) WebGroupClient() configpb.WebGroupServiceClient {
 	return configpb.NewWebGroupServiceClient(c.apidConn)
 }
 
-func (c *Clients) DcfPolicyBlockClient() configpb.DcfPolicyBlockServiceClient {
-	return configpb.NewDcfPolicyBlockServiceClient(c.apidConn)
+func (c *Clients) DcfPolicyGroupClient() configpb.DcfPolicyGroupServiceClient {
+	return configpb.NewDcfPolicyGroupServiceClient(c.apidConn)
 }
 
-func (c *Clients) DcfPolicyListClient() configpb.DcfPolicyListServiceClient {
-	return configpb.NewDcfPolicyListServiceClient(c.apidConn)
+func (c *Clients) DcfRulesetClient() configpb.DcfRulesetServiceClient {
+	return configpb.NewDcfRulesetServiceClient(c.apidConn)
 }
 
 type jwtCredentials struct {

@@ -75,21 +75,21 @@ type GCPAccountDetailsInlineCredentials struct {
 func AWSAccountDetailsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"account_number": schema.StringAttribute{
-			Description: "",
+			Description: "AWS account number, e.g. `123456789012`. Must be exactly 12 digits.",
 			Required:    true,
 		},
 		"token_info": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Role-based credentials. Conflicts with `credentials`, `onboarding_mode`.",
 			Optional:    true,
 			Attributes:  AWSAccountDetailsTokenInfoAttributes(),
 		},
 		"credentials": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Secret-based credentials. Conflicts with `onboarding_mode`, `token_info`.",
 			Optional:    true,
 			Attributes:  AWSAccountDetailsInlineCredentialsAttributes(),
 		},
 		"onboarding_mode": schema.StringAttribute{
-			Description: "",
+			Description: "Alternate onboarding mode. One of `ONBOARDING_MODE_DELEGATED`. Conflicts with `credentials`, `token_info`.",
 			Optional:    true,
 			Validators: []validator.String{
 				stringvalidator.OneOf(
@@ -107,15 +107,15 @@ func AWSAccountDetailsAttributes() map[string]schema.Attribute {
 func AWSAccountDetailsDelegatedOnboardingAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"delegated_request_id": schema.StringAttribute{
-			Description: "",
+			Description: "Delegated request ID.",
 			Optional:    true,
 		},
 		"console_link": schema.StringAttribute{
-			Description: "",
+			Description: "Console link to redirect user during delegated onboarding.",
 			Optional:    true,
 		},
 		"approval_state": schema.StringAttribute{
-			Description: "",
+			Description: "One of `APPROVAL_STATE_ACCEPTED`, `APPROVAL_STATE_ERROR`, `APPROVAL_STATE_IN_PROGRESS`, `APPROVAL_STATE_REJECTED`, `APPROVAL_STATE_STARTED`.",
 			Optional:    true,
 			Validators: []validator.String{
 				stringvalidator.OneOf(
@@ -128,7 +128,7 @@ func AWSAccountDetailsDelegatedOnboardingAttributes() map[string]schema.Attribut
 			},
 		},
 		"message": schema.StringAttribute{
-			Description: "",
+			Description: "message explaining why this delegated request is made: (a) initiating the delegated request for the first time (b) re-initiating the delegated request after previous failure along with the error message.",
 			Optional:    true,
 		},
 	}
@@ -136,12 +136,12 @@ func AWSAccountDetailsDelegatedOnboardingAttributes() map[string]schema.Attribut
 func AWSAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"access_id": schema.StringAttribute{
-			Description: "",
+			Description: "AWS access key ID, e.g. `AKIAIOSFODNN7EXAMPLE`.",
 			Required:    true,
 			Sensitive:   true,
 		},
 		"secret": schema.StringAttribute{
-			Description: "",
+			Description: "AWS secret access key, e.g. `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.",
 			Required:    true,
 			Sensitive:   true,
 		},
@@ -150,7 +150,7 @@ func AWSAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute 
 func AWSAccountDetailsTokenInfoAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"assumed_role_arn": schema.StringAttribute{
-			Description: "",
+			Description: "The ARN of the role to assume in the target account. The role must have a trust identity associated with the ID token.",
 			Required:    true,
 		},
 	}
@@ -158,19 +158,19 @@ func AWSAccountDetailsTokenInfoAttributes() map[string]schema.Attribute {
 func AzureAccountDetailsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"subscription_id": schema.StringAttribute{
-			Description: "",
+			Description: "Azure Subscription ID, e.g. `291bba3f-e0a5-47bc-a099-3bdcb2a50a05`.",
 			Required:    true,
 		},
 		"directory_id": schema.StringAttribute{
-			Description: "",
+			Description: "Azure Directory ID (tenant ID), e.g. `8f70baf1-1f6e-46a2-a1ff-238dac1ebfb7`.",
 			Required:    true,
 		},
 		"application_id": schema.StringAttribute{
-			Description: "",
+			Description: "Azure Application ID (client ID), e.g. `ae12008d-5de7-455e-9cff-5c0ea9b55e40`.",
 			Required:    true,
 		},
 		"credentials": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Secret-based credentials.",
 			Optional:    true,
 			Attributes:  AzureAccountDetailsInlineCredentialsAttributes(),
 		},
@@ -179,7 +179,7 @@ func AzureAccountDetailsAttributes() map[string]schema.Attribute {
 func AzureAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"application_key": schema.StringAttribute{
-			Description: "",
+			Description: "Azure Application Key (client secret), e.g. `GYDkw~Ne7NkGFvqn1Tf0goa0QLF1D.bz2o_Cxsr0`.",
 			Required:    true,
 			Sensitive:   true,
 		},
@@ -192,7 +192,7 @@ func GCPAccountDetailsAttributes() map[string]schema.Attribute {
 			Required:    true,
 		},
 		"credentials": schema.SingleNestedAttribute{
-			Description: "",
+			Description: "Secret-based credentials.",
 			Optional:    true,
 			Attributes:  GCPAccountDetailsInlineCredentialsAttributes(),
 		},
@@ -201,7 +201,7 @@ func GCPAccountDetailsAttributes() map[string]schema.Attribute {
 func GCPAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"credential_json": schema.StringAttribute{
-			Description: "",
+			Description: "GCP service account JSON doc from Management Project.",
 			Required:    true,
 		},
 	}
@@ -209,14 +209,14 @@ func GCPAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute 
 
 func CloudAccountSchema() schema.Schema {
 	return schema.Schema{
-		Description: "",
+		Description: "Registers a Cloud Service Provider account and associated access information with Aviatrix Cloud.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
 			},
 			"name": schema.StringAttribute{
-				Description: "",
+				Description: "Name of this account. Values are of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`, where `cloudAccount` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -224,35 +224,35 @@ func CloudAccountSchema() schema.Schema {
 				},
 			},
 			"display_name": schema.StringAttribute{
-				Description: "",
+				Description: "Optional user-provided display name for this cloud account.",
 				Optional:    true,
 			},
 			"tags": schema.MapAttribute{
-				Description: "",
+				Description: "Optional user-provided tags for this resource.",
 				Optional:    true,
 				ElementType: types.StringType,
 			},
 			"aws": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "Conflicts with `azure`, `gcp`.",
 				Optional:    true,
 				Attributes:  AWSAccountDetailsAttributes(),
 			},
 			"gcp": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "Conflicts with `aws`, `azure`.",
 				Optional:    true,
 				Attributes:  GCPAccountDetailsAttributes(),
 			},
 			"azure": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "Conflicts with `aws`, `gcp`.",
 				Optional:    true,
 				Attributes:  AzureAccountDetailsAttributes(),
 			},
 			"cloud_organization": schema.StringAttribute{
-				Description: "",
+				Description: "Resource name of the parent CloudOrganization, if any.",
 				Computed:    true,
 			},
 			"tier": schema.StringAttribute{
-				Description: "",
+				Description: "Defines the posture of the cloud account. One of `CLOUD_ACCOUNT_TIER_PROTECTION`, `CLOUD_ACCOUNT_TIER_READ_ONLY`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOf(

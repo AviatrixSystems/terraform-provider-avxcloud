@@ -37,7 +37,7 @@ type NetworkInspectionEgress struct {
 func NetworkInspectionAwsEastWestAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"scope": schema.StringAttribute{
-			Description: "",
+			Description: "Configures the scope of traffic inspection. One of `SCOPE_SELECTED`.",
 			Optional:    true,
 			Validators: []validator.String{
 				stringvalidator.OneOf(
@@ -46,7 +46,7 @@ func NetworkInspectionAwsEastWestAttributes() map[string]schema.Attribute {
 			},
 		},
 		"route_table_ids": schema.ListAttribute{
-			Description: "",
+			Description: "Route table IDs to be inspected when using selected inspection scope.",
 			Optional:    true,
 			ElementType: types.StringType,
 		},
@@ -55,11 +55,11 @@ func NetworkInspectionAwsEastWestAttributes() map[string]schema.Attribute {
 func NetworkInspectionEgressAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"enabled": schema.BoolAttribute{
-			Description: "",
+			Description: "Enable egress inspection. You should disable any cloud-native NAT for the network before enabling this feature.",
 			Optional:    true,
 		},
 		"private_route_table_ids": schema.ListAttribute{
-			Description: "",
+			Description: "Specifies the CSP route table IDs that will be inspected. Required for Azure VNets when enabling egress inspection. Has no effect for other CSPs.",
 			Optional:    true,
 			ElementType: types.StringType,
 		},
@@ -68,14 +68,14 @@ func NetworkInspectionEgressAttributes() map[string]schema.Attribute {
 
 func NetworkInspectionSchema() schema.Schema {
 	return schema.Schema{
-		Description: "",
+		Description: "Configures routing for the specified network so that the traffic can be inspected.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
 			},
 			"name": schema.StringAttribute{
-				Description: "",
+				Description: "Name of this resource. Values are of the form `fabrics/{fabric}/networkInspections/{network_inspection}`. The `network_inspection` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -83,16 +83,16 @@ func NetworkInspectionSchema() schema.Schema {
 				},
 			},
 			"network": schema.StringAttribute{
-				Description: "",
+				Description: "Name of the network resource to configure.",
 				Required:    true,
 			},
 			"egress": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "Egress settings for this network.",
 				Optional:    true,
 				Attributes:  NetworkInspectionEgressAttributes(),
 			},
 			"aws_east_west": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "AWS-specific east-west inspection settings.",
 				Optional:    true,
 				Attributes:  NetworkInspectionAwsEastWestAttributes(),
 			},

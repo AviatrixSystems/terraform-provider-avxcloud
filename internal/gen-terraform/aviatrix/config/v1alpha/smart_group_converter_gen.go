@@ -25,10 +25,6 @@ func (m *SmartGroupModel) ToProto(ctx context.Context, diags *diag.Diagnostics) 
 	}
 
 	proto := &configpb.SmartGroup{}
-	// String field: Name
-	if !m.Name.IsNull() && !m.Name.IsUnknown() {
-		proto.Name = m.Name.ValueString()
-	}
 	// String field: DisplayName
 	if !m.DisplayName.IsNull() && !m.DisplayName.IsUnknown() {
 		proto.DisplayName = m.DisplayName.ValueString()

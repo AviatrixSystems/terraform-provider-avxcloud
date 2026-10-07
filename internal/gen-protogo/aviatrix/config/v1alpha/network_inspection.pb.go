@@ -27,13 +27,11 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Scope specifies the coverage of the settings in terms of route tables.
 type NetworkInspection_AwsEastWest_Scope int32
 
 const (
 	NetworkInspection_AwsEastWest_SCOPE_UNSPECIFIED NetworkInspection_AwsEastWest_Scope = 0
-	// SELECTED targets route tables specified in route_table_ids for
-	// inspection.
+	// Targets route tables specified by route_table_ids for inspection.
 	NetworkInspection_AwsEastWest_SCOPE_SELECTED NetworkInspection_AwsEastWest_Scope = 1
 )
 
@@ -76,19 +74,19 @@ func (NetworkInspection_AwsEastWest_Scope) EnumDescriptor() ([]byte, []int) {
 	return file_aviatrix_config_v1alpha_network_inspection_proto_rawDescGZIP(), []int{0, 1, 0}
 }
 
-// NetworkInspection configures routing for the specified network so that the
-// traffic can be inspected.
+// Configures routing for the specified network so that the traffic can be
+// inspected.
 type NetworkInspection struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Name of this network_inspection.
-	// Values are of the form fabrics/{fabric}/networkInspections/{network_inspection}.
-	// The 'network_inspection' must be 6-30 characters in length and match the
-	// expression [a-z][-a-z0-9]*[a-z0-9].
+	// Name of this resource. Values are of the form
+	// `fabrics/{fabric}/networkInspections/{network_inspection}`. The
+	// `network_inspection` must be 6-30 characters in length and match the
+	// expression `[a-z][-a-z0-9]*[a-z0-9]`.
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// network references the name of the network resource to configure.
+	// Name of the network resource to configure.
 	Network string `protobuf:"bytes,2,opt,name=network,proto3" json:"network,omitempty"`
 	// Egress settings for this network.
 	Egress *NetworkInspection_Egress `protobuf:"bytes,3,opt,name=egress,proto3" json:"egress,omitempty"`
@@ -96,7 +94,7 @@ type NetworkInspection struct {
 	//
 	//	*NetworkInspection_AwsEastWest_
 	EastWest isNetworkInspection_EastWest `protobuf_oneof:"east_west"`
-	// Status of the network inspection. The status is an output only field.
+	// Status of the network inspection. Output only.
 	Status     *ResourceStatus `protobuf:"bytes,14,opt,name=status,proto3" json:"status,omitempty"`
 	Generation uint32          `protobuf:"varint,15,opt,name=generation,proto3" json:"generation,omitempty"`
 	// Creation timestamp.
@@ -203,6 +201,7 @@ type isNetworkInspection_EastWest interface {
 }
 
 type NetworkInspection_AwsEastWest_ struct {
+	// AWS-specific east-west inspection settings.
 	AwsEastWest *NetworkInspection_AwsEastWest `protobuf:"bytes,4,opt,name=aws_east_west,json=awsEastWest,proto3,oneof"`
 }
 
@@ -213,15 +212,12 @@ type NetworkInspection_Egress struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// You should disable any cloud-native NAT for the network before enabling
-	// this feature.
+	// Enable egress inspection. You should disable any cloud-native NAT for the
+	// network before enabling this feature.
 	Enabled bool `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	// private_route_table_ids specifies the CSP route table IDs for which a default
-	// 0.0.0.0/0 route to the Aviatrix Gateway will be programmed when egress is enabled.
-	// Egress traffic from these route tables will have its source IP address translated (SNAT) by the Aviatrix Gateway.
-	// This field is only applicable to Azure VNets; it is ignored for AWS and GCP networks.
-	// For Azure VNets, this field must not be empty when egress is enabled.
-	// This field has no effect when egress is not enabled.
+	// Specifies the CSP route table IDs that will be inspected.  Required for
+	// Azure VNets when enabling egress inspection.  Has no effect for other
+	// CSPs.
 	PrivateRouteTableIds []string `protobuf:"bytes,2,rep,name=private_route_table_ids,json=privateRouteTableIds,proto3" json:"private_route_table_ids,omitempty"`
 }
 
@@ -277,8 +273,10 @@ type NetworkInspection_AwsEastWest struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Scope         NetworkInspection_AwsEastWest_Scope `protobuf:"varint,1,opt,name=scope,proto3,enum=aviatrix.config.v1alpha.NetworkInspection_AwsEastWest_Scope" json:"scope,omitempty"`
-	RouteTableIds []string                            `protobuf:"bytes,2,rep,name=route_table_ids,json=routeTableIds,proto3" json:"route_table_ids,omitempty"`
+	// Configures the scope of traffic inspection.
+	Scope NetworkInspection_AwsEastWest_Scope `protobuf:"varint,1,opt,name=scope,proto3,enum=aviatrix.config.v1alpha.NetworkInspection_AwsEastWest_Scope" json:"scope,omitempty"`
+	// Route table IDs to be inspected when using selected inspection scope.
+	RouteTableIds []string `protobuf:"bytes,2,rep,name=route_table_ids,json=routeTableIds,proto3" json:"route_table_ids,omitempty"`
 }
 
 func (x *NetworkInspection_AwsEastWest) Reset() {

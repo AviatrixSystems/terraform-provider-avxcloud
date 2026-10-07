@@ -34,11 +34,11 @@ type WebGroupSelector struct {
 func WebGroupMatchAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"url": schema.StringAttribute{
-			Description: "",
+			Description: "Will match web endpoints by the given URL. Conflicts with `sni`.",
 			Optional:    true,
 		},
 		"sni": schema.StringAttribute{
-			Description: "",
+			Description: "Will match web endpoints by the given TLS Server Name Indicator (SNI). Conflicts with `url`.",
 			Optional:    true,
 		},
 	}
@@ -46,7 +46,7 @@ func WebGroupMatchAttributes() map[string]schema.Attribute {
 func WebGroupSelectorAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"match": schema.ListNestedAttribute{
-			Description: "",
+			Description: "List of match expressions. A rule is considered to be selected by the web group if it matches any expression (logical OR).",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: WebGroupMatchAttributes(),
@@ -57,14 +57,14 @@ func WebGroupSelectorAttributes() map[string]schema.Attribute {
 
 func WebGroupSchema() schema.Schema {
 	return schema.Schema{
-		Description: "",
+		Description: "Defines a group with a selector for web endpoints that may be used to control the targets of a firewall rule.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
 			},
 			"name": schema.StringAttribute{
-				Description: "",
+				Description: "Name of this resource within Aviatrix Cloud. Generated.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -72,16 +72,16 @@ func WebGroupSchema() schema.Schema {
 				},
 			},
 			"display_name": schema.StringAttribute{
-				Description: "",
+				Description: "Display name for this resource.",
 				Required:    true,
 			},
 			"selector": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "Traffic selector.",
 				Required:    true,
 				Attributes:  WebGroupSelectorAttributes(),
 			},
 			"system_resource": schema.BoolAttribute{
-				Description: "",
+				Description: "Whether this web group is a system resource. System resources are not user editable.",
 				Computed:    true,
 			},
 		},

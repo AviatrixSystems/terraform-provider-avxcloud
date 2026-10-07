@@ -62,11 +62,11 @@ type NetworkGCPDetailsSubnet struct {
 func NetworkAWSDetailsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"vpc_id": schema.StringAttribute{
-			Description: "",
+			Description: "AWS VPC ID. E.g. `vpc-0123456789abcdef0`.",
 			Required:    true,
 		},
 		"subnets": schema.ListNestedAttribute{
-			Description: "",
+			Description: "AWS subnet details. The specified subnets will receive gateways for monitoring or inspection.",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: NetworkAWSDetailsSubnetAttributes(),
@@ -77,11 +77,11 @@ func NetworkAWSDetailsAttributes() map[string]schema.Attribute {
 func NetworkAWSDetailsSubnetAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"public_subnet_id": schema.StringAttribute{
-			Description: "",
+			Description: "AWS subnet ID. E.g. `subnet-0123456789abcdef0`.",
 			Required:    true,
 		},
 		"eip": schema.StringAttribute{
-			Description: "",
+			Description: "Optional IP address of existing Elastic IP resource to assign to gateway in this subnet. E.g. `1.2.3.4`. One will be generated if unset.",
 			Optional:    true,
 		},
 	}
@@ -89,11 +89,11 @@ func NetworkAWSDetailsSubnetAttributes() map[string]schema.Attribute {
 func NetworkAzureDetailsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"vnet_id": schema.StringAttribute{
-			Description: "",
+			Description: "Azure VNet ID. E.g. `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}`.",
 			Required:    true,
 		},
 		"subnets": schema.ListNestedAttribute{
-			Description: "",
+			Description: "Azure subnet details. The specified subnets will receive gateways for monitoring or inspection.",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: NetworkAzureDetailsSubnetAttributes(),
@@ -104,11 +104,11 @@ func NetworkAzureDetailsAttributes() map[string]schema.Attribute {
 func NetworkAzureDetailsSubnetAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"public_subnet_id": schema.StringAttribute{
-			Description: "",
+			Description: "Azure subnet ID. E.g. `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}/subnets/{subnet-name}`.",
 			Required:    true,
 		},
 		"availability_zone": schema.StringAttribute{
-			Description: "",
+			Description: "Azure availability zone. E.g. `1`.",
 			Optional:    true,
 		},
 	}
@@ -116,11 +116,11 @@ func NetworkAzureDetailsSubnetAttributes() map[string]schema.Attribute {
 func NetworkGCPDetailsAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"vpc_id": schema.StringAttribute{
-			Description: "",
+			Description: "GCP VPC ID. E.g. `projects/myproject/global/networks/mynetwork`.",
 			Required:    true,
 		},
 		"subnets": schema.ListNestedAttribute{
-			Description: "",
+			Description: "GCP Subnet Details. The specified subnets will receive gateways for monitoring or inspection.",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: NetworkGCPDetailsSubnetAttributes(),
@@ -131,11 +131,11 @@ func NetworkGCPDetailsAttributes() map[string]schema.Attribute {
 func NetworkGCPDetailsSubnetAttributes() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"public_subnet_id": schema.StringAttribute{
-			Description: "",
+			Description: "GCP subnet ID specified in the cloud provider format. E.g. `projects/myproject/regions/us-central1/subnetworks/mysubnet`.",
 			Required:    true,
 		},
 		"availability_zone": schema.StringAttribute{
-			Description: "",
+			Description: "GCP availability zone. E.g. `us-central1-a`.",
 			Required:    true,
 		},
 	}
@@ -143,14 +143,14 @@ func NetworkGCPDetailsSubnetAttributes() map[string]schema.Attribute {
 
 func NetworkSchema() schema.Schema {
 	return schema.Schema{
-		Description: "",
+		Description: "Registers a Cloud Service Provider network (VPC/VNet) with Aviatrix Cloud so that its traffic can be inspected or managed. A CSP network should only be registered once with Aviatrix Cloud.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
 			},
 			"name": schema.StringAttribute{
-				Description: "",
+				Description: "Name of this network within Aviatrix Cloud. Values are of the form `fabrics/{fabric}/networks/{network}`. The `network` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.",
 				Computed:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -158,21 +158,21 @@ func NetworkSchema() schema.Schema {
 				},
 			},
 			"display_name": schema.StringAttribute{
-				Description: "",
+				Description: "Optional display name for this network.",
 				Optional:    true,
 			},
 			"tags": schema.MapAttribute{
-				Description: "",
+				Description: "Optional tags for this resource.",
 				Optional:    true,
 				ElementType: types.StringType,
 			},
 			"cloud_resource_tags": schema.MapAttribute{
-				Description: "",
+				Description: "Optional tags to apply to cloud resources created for this network.",
 				Optional:    true,
 				ElementType: types.StringType,
 			},
 			"performance_class": schema.StringAttribute{
-				Description: "",
+				Description: "Performance class of the network. Determines the capacity of the network infrastructure. If not specified, the default performance class is SMALL. One of `NETWORK_PERFORMANCE_CLASS_LARGE`, `NETWORK_PERFORMANCE_CLASS_MEDIUM`, `NETWORK_PERFORMANCE_CLASS_SMALL`, `NETWORK_PERFORMANCE_CLASS_XLARGE`, `NETWORK_PERFORMANCE_CLASS_XSMALL`, `NETWORK_PERFORMANCE_CLASS_XXLARGE`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOf(
@@ -186,22 +186,22 @@ func NetworkSchema() schema.Schema {
 				},
 			},
 			"aws": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "AWS Network Details. Associates an AWS network (VPC) with this network resource. Conflicts with `azure`, `gcp`.",
 				Optional:    true,
 				Attributes:  NetworkAWSDetailsAttributes(),
 			},
 			"gcp": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "GCP Network Details. Associates a GCP network (VPC) with this network resource. Conflicts with `aws`, `azure`.",
 				Optional:    true,
 				Attributes:  NetworkGCPDetailsAttributes(),
 			},
 			"azure": schema.SingleNestedAttribute{
-				Description: "",
+				Description: "Azure Network Details. Associates an Azure network (VNet) with this network resource. Conflicts with `aws`, `gcp`.",
 				Optional:    true,
 				Attributes:  NetworkAzureDetailsAttributes(),
 			},
 			"cloud_account": schema.StringAttribute{
-				Description: "",
+				Description: "Name of the cloud account that contains this network.",
 				Required:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),

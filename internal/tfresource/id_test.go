@@ -31,8 +31,8 @@ func TestGetResourcePrefix(t *testing.T) {
 			want:         "ca",
 		},
 		{
-			resourceName: "DcfPolicyBlock",
-			want:         "dpb",
+			resourceName: "DcfPolicyGroup",
+			want:         "dpg",
 		},
 		{
 			resourceName: "Ab",

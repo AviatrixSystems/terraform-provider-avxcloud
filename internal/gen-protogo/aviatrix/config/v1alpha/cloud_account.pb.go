@@ -40,7 +40,8 @@ const (
 	// Credentials must allow read(get/describe) to the resources in the account.
 	CloudAccountTier_CLOUD_ACCOUNT_TIER_READ_ONLY CloudAccountTier = 1
 	// CLOUD_ACCOUNT_TIER_PROTECTION enables the full feature set.
-	// Credentials must allow read(get/describe) and allow for the deployment of Aviatrix resources.
+	// Credentials must allow read(get/describe) to the resources in the account
+	// and write (create/delete) to enable deployment of Aviatrix resources.
 	CloudAccountTier_CLOUD_ACCOUNT_TIER_PROTECTION CloudAccountTier = 2
 )
 
@@ -196,17 +197,17 @@ func (AWSAccountDetails_DelegatedOnboarding_ApprovalState) EnumDescriptor() ([]b
 	return file_aviatrix_config_v1alpha_cloud_account_proto_rawDescGZIP(), []int{1, 2, 0}
 }
 
-// CloudAccount registers a Cloud Service Provider account and associated access
+// Registers a Cloud Service Provider account and associated access
 // information with Aviatrix Cloud.
 type CloudAccount struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Name of this account.
-	// Values are of the form fabrics/{fabric}/cloudAccounts/{cloudAccount},
-	// where 'cloudAccount' must be 6-30 characters in length and match the
-	// expression [a-z][-a-z0-9]*[a-z0-9].
+	// Name of this account. Values are of the form
+	// `fabrics/{fabric}/cloudAccounts/{cloudAccount}`, where `cloudAccount` must
+	// be 6-30 characters in length and match the expression
+	// `[a-z][-a-z0-9]*[a-z0-9]`.
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// Optional user-provided display name for this cloud account.
 	DisplayName string `protobuf:"bytes,8,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
@@ -218,13 +219,13 @@ type CloudAccount struct {
 	//	*CloudAccount_Gcp
 	//	*CloudAccount_Azure
 	CloudAccount isCloudAccount_CloudAccount `protobuf_oneof:"cloud_account"`
-	// Status of the  account. The status is an output only field.
+	// Status of the account. Output only.
 	Status *ResourceStatus `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
 	// generation is a monotonically incremented number on update.
 	Generation uint32 `protobuf:"varint,7,opt,name=generation,proto3" json:"generation,omitempty"`
 	// Resource name of the parent CloudOrganization, if any.
 	CloudOrganization string `protobuf:"bytes,10,opt,name=cloud_organization,json=cloudOrganization,proto3" json:"cloud_organization,omitempty"`
-	// CloudAccountTier defines the posture of the cloud account.
+	// Defines the posture of the cloud account.
 	Tier CloudAccountTier `protobuf:"varint,11,opt,name=tier,proto3,enum=aviatrix.config.v1alpha.CloudAccountTier" json:"tier,omitempty"`
 	// Creation timestamp.
 	CreateTime *timestamppb.Timestamp `protobuf:"bytes,600,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
@@ -381,7 +382,7 @@ type AWSAccountDetails struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// AWS account number, e.g. "123456789012". Must be exactly 12 digits.
+	// AWS account number, e.g. `123456789012`. Must be exactly 12 digits.
 	AccountNumber string `protobuf:"bytes,1,opt,name=account_number,json=accountNumber,proto3" json:"account_number,omitempty"`
 	// Types that are assignable to Credential:
 	//
@@ -469,14 +470,17 @@ type isAWSAccountDetails_Credential interface {
 }
 
 type AWSAccountDetails_TokenInfo_ struct {
+	// Role-based credentials.
 	TokenInfo *AWSAccountDetails_TokenInfo `protobuf:"bytes,2,opt,name=token_info,json=tokenInfo,proto3,oneof"`
 }
 
 type AWSAccountDetails_Credentials struct {
+	// Secret-based credentials.
 	Credentials *AWSAccountDetails_InlineCredentials `protobuf:"bytes,3,opt,name=credentials,proto3,oneof"`
 }
 
 type AWSAccountDetails_OnboardingMode_ struct {
+	// Alternate onboarding mode.
 	OnboardingMode AWSAccountDetails_OnboardingMode `protobuf:"varint,4,opt,name=onboarding_mode,json=onboardingMode,proto3,enum=aviatrix.config.v1alpha.AWSAccountDetails_OnboardingMode,oneof"`
 }
 
@@ -555,6 +559,7 @@ type isGCPAccountDetails_Credential interface {
 }
 
 type GCPAccountDetails_Credentials struct {
+	// Secret-based credentials.
 	Credentials *GCPAccountDetails_InlineCredentials `protobuf:"bytes,3,opt,name=credentials,proto3,oneof"`
 }
 
@@ -569,11 +574,13 @@ type AzureAccountDetails struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Azure Subscription ID, e.g. 291bba3f-e0a5-47bc-a099-3bdcb2a50a05
+	// Azure Subscription ID, e.g. `291bba3f-e0a5-47bc-a099-3bdcb2a50a05`.
 	SubscriptionId string `protobuf:"bytes,1,opt,name=subscription_id,json=subscriptionId,proto3" json:"subscription_id,omitempty"`
-	// Azure Directory ID (tenant ID), e.g. 8f70baf1-1f6e-46a2-a1ff-238dac1ebfb7
+	// Azure Directory ID (tenant ID), e.g.
+	// `8f70baf1-1f6e-46a2-a1ff-238dac1ebfb7`.
 	DirectoryId string `protobuf:"bytes,2,opt,name=directory_id,json=directoryId,proto3" json:"directory_id,omitempty"`
-	// Azure Application ID (client ID), e.g. ae12008d-5de7-455e-9cff-5c0ea9b55e40
+	// Azure Application ID (client ID), e.g.
+	// `ae12008d-5de7-455e-9cff-5c0ea9b55e40`.
 	ApplicationId string `protobuf:"bytes,3,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
 	// Types that are assignable to Credential:
 	//
@@ -651,6 +658,7 @@ type isAzureAccountDetails_Credential interface {
 }
 
 type AzureAccountDetails_Credentials struct {
+	// Secret-based credentials.
 	Credentials *AzureAccountDetails_InlineCredentials `protobuf:"bytes,6,opt,name=credentials,proto3,oneof"`
 }
 
@@ -662,8 +670,8 @@ type AWSAccountDetails_TokenInfo struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// The ARN of the role to assume in the target account
-	// The role must have a trust identity associated with the ID token
+	// The ARN of the role to assume in the target account. The role must have a
+	// trust identity associated with the ID token.
 	AssumedRoleArn string `protobuf:"bytes,1,opt,name=assumed_role_arn,json=assumedRoleArn,proto3" json:"assumed_role_arn,omitempty"`
 }
 
@@ -711,9 +719,9 @@ type AWSAccountDetails_InlineCredentials struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// AWS access key ID, e.g. AKIAIOSFODNN7EXAMPLE.
+	// AWS access key ID, e.g. `AKIAIOSFODNN7EXAMPLE`.
 	AccessId string `protobuf:"bytes,1,opt,name=access_id,json=accessId,proto3" json:"access_id,omitempty"`
-	// AWS secret access key, e.g. wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY.
+	// AWS secret access key, e.g. `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
 	Secret string `protobuf:"bytes,2,opt,name=secret,proto3" json:"secret,omitempty"`
 }
 
@@ -890,7 +898,7 @@ type AzureAccountDetails_InlineCredentials struct {
 	unknownFields protoimpl.UnknownFields
 
 	// Azure Application Key (client secret), e.g.
-	// GYDkw~Ne7NkGFvqn1Tf0goa0QLF1D.bz2o_Cxsr0
+	// `GYDkw~Ne7NkGFvqn1Tf0goa0QLF1D.bz2o_Cxsr0`
 	ApplicationKey string `protobuf:"bytes,1,opt,name=application_key,json=applicationKey,proto3" json:"application_key,omitempty"`
 }
 

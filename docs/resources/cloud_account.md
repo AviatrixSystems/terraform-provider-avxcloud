@@ -3,12 +3,12 @@
 page_title: "avxcloud_cloud_account Resource - avxcloud"
 subcategory: ""
 description: |-
-  
+  Registers a Cloud Service Provider account and associated access information with Aviatrix Cloud.
 ---
 
 # avxcloud_cloud_account (Resource)
 
-
+Registers a Cloud Service Provider account and associated access information with Aviatrix Cloud.
 
 
 
@@ -18,33 +18,33 @@ description: |-
 ### Required
 
 - `fabric` (String) Parent fabric resource name
-- `tier` (String)
+- `tier` (String) Defines the posture of the cloud account. One of `CLOUD_ACCOUNT_TIER_PROTECTION`, `CLOUD_ACCOUNT_TIER_READ_ONLY`.
 
 ### Optional
 
-- `aws` (Attributes) (see [below for nested schema](#nestedatt--aws))
-- `azure` (Attributes) (see [below for nested schema](#nestedatt--azure))
-- `display_name` (String)
-- `gcp` (Attributes) (see [below for nested schema](#nestedatt--gcp))
-- `tags` (Map of String)
+- `aws` (Attributes) Conflicts with `azure`, `gcp`. (see [below for nested schema](#nestedatt--aws))
+- `azure` (Attributes) Conflicts with `aws`, `gcp`. (see [below for nested schema](#nestedatt--azure))
+- `display_name` (String) Optional user-provided display name for this cloud account.
+- `gcp` (Attributes) Conflicts with `aws`, `azure`. (see [below for nested schema](#nestedatt--gcp))
+- `tags` (Map of String) Optional user-provided tags for this resource.
 
 ### Read-Only
 
-- `cloud_organization` (String)
-- `name` (String)
+- `cloud_organization` (String) Resource name of the parent CloudOrganization, if any.
+- `name` (String) Name of this account. Values are of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`, where `cloudAccount` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.
 
 <a id="nestedatt--aws"></a>
 ### Nested Schema for `aws`
 
 Required:
 
-- `account_number` (String)
+- `account_number` (String) AWS account number, e.g. `123456789012`. Must be exactly 12 digits.
 
 Optional:
 
-- `credentials` (Attributes) (see [below for nested schema](#nestedatt--aws--credentials))
-- `onboarding_mode` (String)
-- `token_info` (Attributes) (see [below for nested schema](#nestedatt--aws--token_info))
+- `credentials` (Attributes) Secret-based credentials. Conflicts with `onboarding_mode`, `token_info`. (see [below for nested schema](#nestedatt--aws--credentials))
+- `onboarding_mode` (String) Alternate onboarding mode. One of `ONBOARDING_MODE_DELEGATED`. Conflicts with `credentials`, `token_info`.
+- `token_info` (Attributes) Role-based credentials. Conflicts with `credentials`, `onboarding_mode`. (see [below for nested schema](#nestedatt--aws--token_info))
 
 Read-Only:
 
@@ -55,8 +55,8 @@ Read-Only:
 
 Required:
 
-- `access_id` (String, Sensitive)
-- `secret` (String, Sensitive)
+- `access_id` (String, Sensitive) AWS access key ID, e.g. `AKIAIOSFODNN7EXAMPLE`.
+- `secret` (String, Sensitive) AWS secret access key, e.g. `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
 
 
 <a id="nestedatt--aws--token_info"></a>
@@ -64,7 +64,7 @@ Required:
 
 Required:
 
-- `assumed_role_arn` (String)
+- `assumed_role_arn` (String) The ARN of the role to assume in the target account. The role must have a trust identity associated with the ID token.
 
 
 <a id="nestedatt--aws--delegated"></a>
@@ -72,10 +72,10 @@ Required:
 
 Optional:
 
-- `approval_state` (String)
-- `console_link` (String)
-- `delegated_request_id` (String)
-- `message` (String)
+- `approval_state` (String) One of `APPROVAL_STATE_ACCEPTED`, `APPROVAL_STATE_ERROR`, `APPROVAL_STATE_IN_PROGRESS`, `APPROVAL_STATE_REJECTED`, `APPROVAL_STATE_STARTED`.
+- `console_link` (String) Console link to redirect user during delegated onboarding.
+- `delegated_request_id` (String) Delegated request ID.
+- `message` (String) message explaining why this delegated request is made: (a) initiating the delegated request for the first time (b) re-initiating the delegated request after previous failure along with the error message.
 
 
 
@@ -84,20 +84,20 @@ Optional:
 
 Required:
 
-- `application_id` (String)
-- `directory_id` (String)
-- `subscription_id` (String)
+- `application_id` (String) Azure Application ID (client ID), e.g. `ae12008d-5de7-455e-9cff-5c0ea9b55e40`.
+- `directory_id` (String) Azure Directory ID (tenant ID), e.g. `8f70baf1-1f6e-46a2-a1ff-238dac1ebfb7`.
+- `subscription_id` (String) Azure Subscription ID, e.g. `291bba3f-e0a5-47bc-a099-3bdcb2a50a05`.
 
 Optional:
 
-- `credentials` (Attributes) (see [below for nested schema](#nestedatt--azure--credentials))
+- `credentials` (Attributes) Secret-based credentials. (see [below for nested schema](#nestedatt--azure--credentials))
 
 <a id="nestedatt--azure--credentials"></a>
 ### Nested Schema for `azure.credentials`
 
 Required:
 
-- `application_key` (String, Sensitive)
+- `application_key` (String, Sensitive) Azure Application Key (client secret), e.g. `GYDkw~Ne7NkGFvqn1Tf0goa0QLF1D.bz2o_Cxsr0`.
 
 
 
@@ -110,11 +110,11 @@ Required:
 
 Optional:
 
-- `credentials` (Attributes) (see [below for nested schema](#nestedatt--gcp--credentials))
+- `credentials` (Attributes) Secret-based credentials. (see [below for nested schema](#nestedatt--gcp--credentials))
 
 <a id="nestedatt--gcp--credentials"></a>
 ### Nested Schema for `gcp.credentials`
 
 Required:
 
-- `credential_json` (String)
+- `credential_json` (String) GCP service account JSON doc from Management Project.

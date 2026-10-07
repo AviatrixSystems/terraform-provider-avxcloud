@@ -100,7 +100,7 @@ func (p *AviatrixProvider) Resources(_ context.Context) []func() resource.Resour
 		configtf.NewNetworkInspectionResource,
 		configtf.NewSmartGroupResource,
 		configtf.NewWebGroupResource,
-		configtf.NewDcfPolicyBlockResource,
-		configtf.NewDcfPolicyListResource,
+		configtf.NewDcfPolicyGroupResource,
+		configtf.NewDcfRulesetResource,
 	}
 }

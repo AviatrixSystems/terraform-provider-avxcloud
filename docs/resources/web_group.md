@@ -3,12 +3,12 @@
 page_title: "avxcloud_web_group Resource - avxcloud"
 subcategory: ""
 description: |-
-  
+  Defines a group with a selector for web endpoints that may be used to control the targets of a firewall rule.
 ---
 
 # avxcloud_web_group (Resource)
 
-
+Defines a group with a selector for web endpoints that may be used to control the targets of a firewall rule.
 
 
 
@@ -17,26 +17,26 @@ description: |-
 
 ### Required
 
-- `display_name` (String)
+- `display_name` (String) Display name for this resource.
 - `fabric` (String) Parent fabric resource name
-- `selector` (Attributes) (see [below for nested schema](#nestedatt--selector))
+- `selector` (Attributes) Traffic selector. (see [below for nested schema](#nestedatt--selector))
 
 ### Read-Only
 
-- `name` (String)
-- `system_resource` (Boolean)
+- `name` (String) Name of this resource within Aviatrix Cloud. Generated.
+- `system_resource` (Boolean) Whether this web group is a system resource. System resources are not user editable.
 
 <a id="nestedatt--selector"></a>
 ### Nested Schema for `selector`
 
 Required:
 
-- `match` (Attributes List) (see [below for nested schema](#nestedatt--selector--match))
+- `match` (Attributes List) List of match expressions. A rule is considered to be selected by the web group if it matches any expression (logical OR). (see [below for nested schema](#nestedatt--selector--match))
 
 <a id="nestedatt--selector--match"></a>
 ### Nested Schema for `selector.match`
 
 Optional:
 
-- `sni` (String)
-- `url` (String)
+- `sni` (String) Will match web endpoints by the given TLS Server Name Indicator (SNI). Conflicts with `url`.
+- `url` (String) Will match web endpoints by the given URL. Conflicts with `sni`.

@@ -3,12 +3,12 @@
 page_title: "avxcloud_smart_group Resource - avxcloud"
 subcategory: ""
 description: |-
-  
+  Defines a group of cloud resources (e.g. VMs, VPCs, subnets) that are used to select the source or destination of a firewall rules.
 ---
 
 # avxcloud_smart_group (Resource)
 
-
+Defines a group of cloud resources (e.g. VMs, VPCs, subnets) that are used to select the source or destination of a firewall rules.
 
 
 
@@ -17,43 +17,43 @@ description: |-
 
 ### Required
 
-- `display_name` (String)
+- `display_name` (String) Display name for this resource.
 - `fabric` (String) Parent fabric resource name
-- `selector` (Attributes) (see [below for nested schema](#nestedatt--selector))
+- `selector` (Attributes) Traffic selector. (see [below for nested schema](#nestedatt--selector))
 
 ### Read-Only
 
-- `name` (String)
-- `system_resource` (Boolean)
+- `name` (String) Name of this resource within Aviatrix Cloud. Generated.
+- `system_resource` (Boolean) Whether this smart group is a system resource. System resources are not user editable.
 
 <a id="nestedatt--selector"></a>
 ### Nested Schema for `selector`
 
 Required:
 
-- `match` (Attributes List) (see [below for nested schema](#nestedatt--selector--match))
+- `match` (Attributes List) List of match expressions. A rule is considered to be selected if it matches any expression (logical OR). (see [below for nested schema](#nestedatt--selector--match))
 
 <a id="nestedatt--selector--match"></a>
 ### Nested Schema for `selector.match`
 
 Optional:
 
-- `cidr` (String)
-- `fqdn` (String)
-- `pod` (Attributes) (see [below for nested schema](#nestedatt--selector--match--pod))
-- `subnet` (Attributes) (see [below for nested schema](#nestedatt--selector--match--subnet))
-- `vm` (Attributes) (see [below for nested schema](#nestedatt--selector--match--vm))
-- `vpc` (Attributes) (see [below for nested schema](#nestedatt--selector--match--vpc))
+- `cidr` (String) Defines a match for resources that contain IPs within the specified CIDR range. Conflicts with `fqdn`, `pod`, `subnet`, `vm`, `vpc`.
+- `fqdn` (String) Defines a match for resources that are resolved by the specified fully-qualified domain name (FQDN). Conflicts with `cidr`, `pod`, `subnet`, `vm`, `vpc`.
+- `pod` (Attributes) Defines matching criteria for Kubernetes pods. Matching a pod ultimately results in selection of the pod IP address as well as the load balancer IP for the service. In order for pods/services to match, they must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `subnet`, `vm`, `vpc`. (see [below for nested schema](#nestedatt--selector--match--pod))
+- `subnet` (Attributes) Defines matching criteria for subnets. Matching a subnet ultimately results in selection of the CIDR range. In order for a subnet to match, it must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `pod`, `vm`, `vpc`. (see [below for nested schema](#nestedatt--selector--match--subnet))
+- `vm` (Attributes) Defines matching criteria for VMs. Matching a VM ultimately results in selection of the IP address. In order for a VM to match, it must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `pod`, `subnet`, `vpc`. (see [below for nested schema](#nestedatt--selector--match--vm))
+- `vpc` (Attributes) Defines matching criteria for VPCs. Matching a VPC ultimately results in selection of the CIDR range. In order for a VPC to match, it must match all provided criteria (logical AND). Empty fields are ignored. Conflicts with `cidr`, `fqdn`, `pod`, `subnet`, `vm`. (see [below for nested schema](#nestedatt--selector--match--vpc))
 
 <a id="nestedatt--selector--match--pod"></a>
 ### Nested Schema for `selector.match.pod`
 
 Optional:
 
-- `cluster_id` (String)
-- `labels` (Map of String)
-- `namespace` (String)
-- `service` (String)
+- `cluster_id` (String) The ID of the Kubernetes cluster containing the pods.
+- `labels` (Map of String) Labels for selecting both services and pods. If non-empty, will select the pod IPs for any matching pods as well as the load balancer IPs for any matching services.
+- `namespace` (String) The Kubernetes namespace containing the pods.
+- `service` (String) The name of the Kubernetes service that is fronting the pods. If specified, the load balancer IP will be selected as well as the pod IPs for any pods which are backends for this service.
 
 
 <a id="nestedatt--selector--match--subnet"></a>
@@ -61,10 +61,10 @@ Optional:
 
 Optional:
 
-- `cloud_account` (String)
-- `name` (String)
-- `region` (String)
-- `tags` (Map of String)
+- `cloud_account` (String) The name of the cloud account that contains the subnets. Must be of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`.
+- `name` (String) The name of the subnet to match.
+- `region` (String) Region of the subnets to match.
+- `tags` (Map of String) CSP tags or labels of the subnets to be matched.
 
 
 <a id="nestedatt--selector--match--vm"></a>
@@ -72,10 +72,10 @@ Optional:
 
 Optional:
 
-- `cloud_account` (String)
-- `name` (String)
-- `region` (String)
-- `tags` (Map of String)
+- `cloud_account` (String) The name of the cloud account that contains the VMs. Must be of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`.
+- `name` (String) The name of a VM to match.
+- `region` (String) Region of the VMs to match.
+- `tags` (Map of String) CSP tags or labels of the VMs to be matched.
 
 
 <a id="nestedatt--selector--match--vpc"></a>
@@ -83,7 +83,7 @@ Optional:
 
 Optional:
 
-- `cloud_account` (String)
-- `name` (String)
-- `region` (String)
-- `tags` (Map of String)
+- `cloud_account` (String) The name of the cloud account that contains the VPCs. Must be of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`.
+- `name` (String) The name of the VPC to match.
+- `region` (String) Region of the VPC to match.
+- `tags` (Map of String) CSP tags or labels of the VPCs to be matched.

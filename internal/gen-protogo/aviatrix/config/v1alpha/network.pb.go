@@ -30,7 +30,6 @@ const (
 type Network_NetworkPerformanceClass int32
 
 const (
-	// Performance class not specified.
 	Network_NETWORK_PERFORMANCE_CLASS_UNSPECIFIED Network_NetworkPerformanceClass = 0
 	Network_NETWORK_PERFORMANCE_CLASS_XSMALL      Network_NetworkPerformanceClass = 1
 	Network_NETWORK_PERFORMANCE_CLASS_SMALL       Network_NetworkPerformanceClass = 2
@@ -89,19 +88,17 @@ func (Network_NetworkPerformanceClass) EnumDescriptor() ([]byte, []int) {
 	return file_aviatrix_config_v1alpha_network_proto_rawDescGZIP(), []int{0, 0}
 }
 
-// Network registers a Cloud Service Provider network (VPC/VNet) with Aviatrix
-// Cloud so that its traffic can be inspected or managed.  A particular CSP
-// network should only be registered once with Aviatrix Cloud.
+// Registers a Cloud Service Provider network (VPC/VNet) with Aviatrix Cloud so
+// that its traffic can be inspected or managed.  A CSP network should only be
+// registered once with Aviatrix Cloud.
 type Network struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Name of this network within Aviatrix Cloud.
-	//
-	// Values are of the form fabrics/{fabric}/networks/{network}. The 'network'
-	// must be 6-30 characters in length and match the expression
-	// [a-z][-a-z0-9]*[a-z0-9].
+	// Name of this network within Aviatrix Cloud.  Values are of the form
+	// `fabrics/{fabric}/networks/{network}`. The `network` must be 6-30
+	// characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// Optional display name for this network.
 	DisplayName string `protobuf:"bytes,10,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
@@ -109,12 +106,11 @@ type Network struct {
 	Tags map[string]string `protobuf:"bytes,11,rep,name=tags,proto3" json:"tags,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	// Optional tags to apply to cloud resources created for this network.
 	CloudResourceTags map[string]string `protobuf:"bytes,13,rep,name=cloud_resource_tags,json=cloudResourceTags,proto3" json:"cloud_resource_tags,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
-	// NetworkPerformanceClass is the performance class of the network.
-	// The performance class is used to determine the capacity of the network infrastructure.
-	// If not specified, the default performance class is SMALL.
+	// Performance class of the network. Determines the capacity of the network
+	// infrastructure. If not specified, the default performance class is SMALL.
 	PerformanceClass Network_NetworkPerformanceClass `protobuf:"varint,8,opt,name=performance_class,json=performanceClass,proto3,enum=aviatrix.config.v1alpha.Network_NetworkPerformanceClass" json:"performance_class,omitempty"`
-	// The cloud_network defines the CSP network (VPC/VNet) in the cloud provider
-	// to be associated with this network resource.
+	// Defines the CSP network (VPC/VNet) in the cloud provider to be associated
+	// with this network resource.
 	//
 	// Types that are assignable to CloudNetwork:
 	//
@@ -122,9 +118,9 @@ type Network struct {
 	//	*Network_Gcp
 	//	*Network_Azure
 	CloudNetwork isNetwork_CloudNetwork `protobuf_oneof:"cloud_network"`
-	// cloud_account is the name of the cloud account that contains this network.
+	// Name of the cloud account that contains this network.
 	CloudAccount string `protobuf:"bytes,7,opt,name=cloud_account,json=cloudAccount,proto3" json:"cloud_account,omitempty"`
-	// Status of this resource.
+	// Status of this resource.  Output only.
 	Status *ResourceStatus `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
 	// generation is monotonically incremented on update.
 	Generation uint32 `protobuf:"varint,9,opt,name=generation,proto3" json:"generation,omitempty"`
@@ -267,17 +263,20 @@ type isNetwork_CloudNetwork interface {
 }
 
 type Network_Aws struct {
-	// AWS Network Details.
+	// AWS Network Details.  Associates an AWS network (VPC) with this network
+	// resource.
 	Aws *Network_AWSDetails `protobuf:"bytes,3,opt,name=aws,proto3,oneof"`
 }
 
 type Network_Gcp struct {
-	// GCP Network Details.
+	// GCP Network Details.  Associates a GCP network (VPC) with this network
+	// resource.
 	Gcp *Network_GCPDetails `protobuf:"bytes,4,opt,name=gcp,proto3,oneof"`
 }
 
 type Network_Azure struct {
-	// Azure Network Details.
+	// Azure Network Details.  Associates an Azure network (VNet) with this
+	// network resource.
 	Azure *Network_AzureDetails `protobuf:"bytes,5,opt,name=azure,proto3,oneof"`
 }
 
@@ -287,16 +286,16 @@ func (*Network_Gcp) isNetwork_CloudNetwork() {}
 
 func (*Network_Azure) isNetwork_CloudNetwork() {}
 
-// AWSDetails is the network in AWS to be registered with Aviatrix Cloud.
+// AWS network details to be registered with Aviatrix Cloud.
 type Network_AWSDetails struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// VPC ID in the cloud provider format.
-	// aws: "vpc-0123456789abcdef0"
+	// AWS VPC ID. E.g. `vpc-0123456789abcdef0`.
 	VpcId string `protobuf:"bytes,1,opt,name=vpc_id,json=vpcId,proto3" json:"vpc_id,omitempty"`
-	// AWS Subnet Details.
+	// AWS subnet details. The specified subnets will receive gateways for
+	// monitoring or inspection.
 	Subnets []*Network_AWSDetails_Subnet `protobuf:"bytes,2,rep,name=subnets,proto3" json:"subnets,omitempty"`
 }
 
@@ -344,16 +343,16 @@ func (x *Network_AWSDetails) GetSubnets() []*Network_AWSDetails_Subnet {
 	return nil
 }
 
-// GCPDetails is the network in GCP to be registered with Aviatrix.
+// GCP network details to be registered with Aviatrix Cloud.
 type Network_GCPDetails struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// VPC ID in the cloud provider format.
-	// gcp: "projects/myproject/global/networks/mynetwork"
+	// GCP VPC ID. E.g. `projects/myproject/global/networks/mynetwork`.
 	VpcId string `protobuf:"bytes,1,opt,name=vpc_id,json=vpcId,proto3" json:"vpc_id,omitempty"`
-	// GCP Subnet Details.
+	// GCP Subnet Details. The specified subnets will receive gateways for
+	// monitoring or inspection.
 	Subnets []*Network_GCPDetails_Subnet `protobuf:"bytes,2,rep,name=subnets,proto3" json:"subnets,omitempty"`
 }
 
@@ -401,16 +400,17 @@ func (x *Network_GCPDetails) GetSubnets() []*Network_GCPDetails_Subnet {
 	return nil
 }
 
-// AzureDetails is the network in Azure to be registered with Aviatrix.
+// Azure network details to be registered with Aviatrix Cloud.
 type Network_AzureDetails struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// VNet ID in the cloud provider format.
-	// azure: "/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}"
+	// Azure VNet ID. E.g.
+	// `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}`
 	VnetId string `protobuf:"bytes,1,opt,name=vnet_id,json=vnetId,proto3" json:"vnet_id,omitempty"`
-	// Azure subnet details
+	// Azure subnet details. The specified subnets will receive gateways for
+	// monitoring or inspection.
 	Subnets []*Network_AzureDetails_Subnet `protobuf:"bytes,2,rep,name=subnets,proto3" json:"subnets,omitempty"`
 }
 
@@ -463,11 +463,11 @@ type Network_AWSDetails_Subnet struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// public_subnet_id specified in the cloud provider format.
-	// aws: "subnet-0123456789abcdef0"
+	// AWS subnet ID. E.g. `subnet-0123456789abcdef0`.
 	PublicSubnetId string `protobuf:"bytes,1,opt,name=public_subnet_id,json=publicSubnetId,proto3" json:"public_subnet_id,omitempty"`
-	// Optional address of existing Elastic IP resource to assign to gateway
-	// in this subnet.  One will be generated if unset.
+	// Optional IP address of existing Elastic IP resource to assign to
+	// gateway in this subnet.  E.g. `1.2.3.4`.  One will be generated if
+	// unset.
 	Eip string `protobuf:"bytes,2,opt,name=eip,proto3" json:"eip,omitempty"`
 }
 
@@ -520,10 +520,10 @@ type Network_GCPDetails_Subnet struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// public_subnet_id specified in the cloud provider format.
-	// gcp: "projects/myproject/regions/us-central1/subnetworks/mysubnet"
+	// GCP subnet ID specified in the cloud provider format.  E.g.
+	// `projects/myproject/regions/us-central1/subnetworks/mysubnet`
 	PublicSubnetId string `protobuf:"bytes,1,opt,name=public_subnet_id,json=publicSubnetId,proto3" json:"public_subnet_id,omitempty"`
-	// gcp availability zone
+	// GCP availability zone. E.g. `us-central1-a`.
 	AvailabilityZone string `protobuf:"bytes,2,opt,name=availability_zone,json=availabilityZone,proto3" json:"availability_zone,omitempty"`
 }
 
@@ -576,10 +576,10 @@ type Network_AzureDetails_Subnet struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// public_subnet_id specified in the cloud provider format.
-	// azure: "/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}/subnets/{subnet-name}"
+	// Azure subnet ID. E.g.
+	// `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}/subnets/{subnet-name}`
 	PublicSubnetId string `protobuf:"bytes,1,opt,name=public_subnet_id,json=publicSubnetId,proto3" json:"public_subnet_id,omitempty"`
-	// azure availability zone
+	// Azure availability zone. E.g. `1`.
 	AvailabilityZone string `protobuf:"bytes,2,opt,name=availability_zone,json=availabilityZone,proto3" json:"availability_zone,omitempty"`
 }
 
