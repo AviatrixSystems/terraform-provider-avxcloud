@@ -8,7 +8,10 @@
 package terraform
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -74,6 +77,9 @@ func DcfPolicyGroupSubPolicyAttachmentPointAttributes() map[string]schema.Attrib
 		"display_name": schema.StringAttribute{
 			Description: "Display name for this resource.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"uuid": schema.StringAttribute{
 			Description: "UUID of the attachment point. Generated on creation.",
@@ -98,6 +104,9 @@ func DcfPolicyGroupSubPolicyGroupAttributes() map[string]schema.Attribute {
 		"name": schema.StringAttribute{
 			Description: "Name of the policy group in the form `fabrics/{fabric}/dcfPolicyGroup/{uuid}`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 	}
 }
@@ -110,6 +119,9 @@ func DcfPolicyGroupSubPolicyRulesetAttributes() map[string]schema.Attribute {
 		"name": schema.StringAttribute{
 			Description: "Name of the ruleset in the form `fabrics/{fabric}/dcfRuleset/{uuid}`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 	}
 }
@@ -121,6 +133,9 @@ func DcfPolicyGroupSchema() schema.Schema {
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Name of this resource within Aviatrix Cloud. Generated.",
@@ -133,12 +148,18 @@ func DcfPolicyGroupSchema() schema.Schema {
 			"display_name": schema.StringAttribute{
 				Description: "Display name for this resource.",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"sub_policies": schema.ListNestedAttribute{
 				Description: "List of sub-policies. These policies will be nested within this policy group.",
 				Required:    true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: DcfPolicyGroupSubPolicyAttributes(),
+				},
+				Validators: []validator.List{
+					listvalidator.SizeAtLeast(1),
 				},
 			},
 			"attachment_point_uuid": schema.StringAttribute{

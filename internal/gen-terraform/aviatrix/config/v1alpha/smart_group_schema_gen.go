@@ -8,7 +8,10 @@
 package terraform
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -124,6 +127,9 @@ func SmartGroupSelectorAttributes() map[string]schema.Attribute {
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: SmartGroupMatchAttributes(),
 			},
+			Validators: []validator.List{
+				listvalidator.SizeAtLeast(1),
+			},
 		},
 	}
 }
@@ -198,6 +204,9 @@ func SmartGroupSchema() schema.Schema {
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Name of this resource within Aviatrix Cloud. Generated.",
@@ -210,6 +219,9 @@ func SmartGroupSchema() schema.Schema {
 			"display_name": schema.StringAttribute{
 				Description: "Display name for this resource.",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"selector": schema.SingleNestedAttribute{
 				Description: "Traffic selector.",

@@ -8,6 +8,7 @@
 package terraform
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -53,6 +54,9 @@ func DcfRulesetRuleAttributes() map[string]schema.Attribute {
 		"display_name": schema.StringAttribute{
 			Description: "Display name for this rule.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"uuid": schema.StringAttribute{
 			Description: "UUID of rule, set by the system. Must be supplied when updating an existing rule entry.",
@@ -96,11 +100,17 @@ func DcfRulesetRuleAttributes() map[string]schema.Attribute {
 			Description: "Source smart group resource names. Must be of the form `fabrics/{fabric}/smartGroups/{uuid}`.",
 			Required:    true,
 			ElementType: types.StringType,
+			Validators: []validator.List{
+				listvalidator.SizeAtLeast(1),
+			},
 		},
 		"dst_groups": schema.ListAttribute{
 			Description: "Destination smart group resource names. Must be of the form `fabrics/{fabric}/smartGroups/{uuid}`.",
 			Required:    true,
 			ElementType: types.StringType,
+			Validators: []validator.List{
+				listvalidator.SizeAtLeast(1),
+			},
 		},
 		"web_groups": schema.ListAttribute{
 			Description: "Optional web group resource names to filter traffic. Must be of the form `fabrics/{fabric}/webGroups/{uuid}`.",
@@ -181,6 +191,9 @@ func DcfRulesetSchema() schema.Schema {
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Name of this resource within Aviatrix Cloud. Generated.",
@@ -193,12 +206,18 @@ func DcfRulesetSchema() schema.Schema {
 			"display_name": schema.StringAttribute{
 				Description: "Display name for this resource.",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"rules": schema.ListNestedAttribute{
 				Description: "Firewall rules.",
 				Required:    true,
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: DcfRulesetRuleAttributes(),
+				},
+				Validators: []validator.List{
+					listvalidator.SizeAtLeast(1),
 				},
 			},
 			"attachment_point_uuid": schema.StringAttribute{

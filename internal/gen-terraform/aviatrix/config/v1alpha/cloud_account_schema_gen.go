@@ -77,6 +77,9 @@ func AWSAccountDetailsAttributes() map[string]schema.Attribute {
 		"account_number": schema.StringAttribute{
 			Description: "AWS account number, e.g. `123456789012`. Must be exactly 12 digits.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"token_info": schema.SingleNestedAttribute{
 			Description: "Role-based credentials. Conflicts with `credentials`, `onboarding_mode`.",
@@ -139,11 +142,17 @@ func AWSAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute 
 			Description: "AWS access key ID, e.g. `AKIAIOSFODNN7EXAMPLE`.",
 			Required:    true,
 			Sensitive:   true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"secret": schema.StringAttribute{
 			Description: "AWS secret access key, e.g. `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.",
 			Required:    true,
 			Sensitive:   true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 	}
 }
@@ -152,6 +161,9 @@ func AWSAccountDetailsTokenInfoAttributes() map[string]schema.Attribute {
 		"assumed_role_arn": schema.StringAttribute{
 			Description: "The ARN of the role to assume in the target account. The role must have a trust identity associated with the ID token.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 	}
 }
@@ -160,14 +172,23 @@ func AzureAccountDetailsAttributes() map[string]schema.Attribute {
 		"subscription_id": schema.StringAttribute{
 			Description: "Azure Subscription ID, e.g. `291bba3f-e0a5-47bc-a099-3bdcb2a50a05`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"directory_id": schema.StringAttribute{
 			Description: "Azure Directory ID (tenant ID), e.g. `8f70baf1-1f6e-46a2-a1ff-238dac1ebfb7`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"application_id": schema.StringAttribute{
 			Description: "Azure Application ID (client ID), e.g. `ae12008d-5de7-455e-9cff-5c0ea9b55e40`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"credentials": schema.SingleNestedAttribute{
 			Description: "Secret-based credentials.",
@@ -182,6 +203,9 @@ func AzureAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribut
 			Description: "Azure Application Key (client secret), e.g. `GYDkw~Ne7NkGFvqn1Tf0goa0QLF1D.bz2o_Cxsr0`.",
 			Required:    true,
 			Sensitive:   true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 	}
 }
@@ -190,6 +214,9 @@ func GCPAccountDetailsAttributes() map[string]schema.Attribute {
 		"project_id": schema.StringAttribute{
 			Description: "",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"credentials": schema.SingleNestedAttribute{
 			Description: "Secret-based credentials.",
@@ -203,6 +230,9 @@ func GCPAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute 
 		"credential_json": schema.StringAttribute{
 			Description: "GCP service account JSON doc from Management Project.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 	}
 }
@@ -214,6 +244,9 @@ func CloudAccountSchema() schema.Schema {
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Name of this account. Values are of the form `fabrics/{fabric}/cloudAccounts/{cloudAccount}`, where `cloudAccount` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.",

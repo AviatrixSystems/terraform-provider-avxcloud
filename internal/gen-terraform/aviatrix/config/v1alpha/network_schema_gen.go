@@ -8,6 +8,7 @@
 package terraform
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -64,12 +65,18 @@ func NetworkAWSDetailsAttributes() map[string]schema.Attribute {
 		"vpc_id": schema.StringAttribute{
 			Description: "AWS VPC ID. E.g. `vpc-0123456789abcdef0`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"subnets": schema.ListNestedAttribute{
 			Description: "AWS subnet details. The specified subnets will receive gateways for monitoring or inspection.",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: NetworkAWSDetailsSubnetAttributes(),
+			},
+			Validators: []validator.List{
+				listvalidator.SizeAtLeast(1),
 			},
 		},
 	}
@@ -79,6 +86,9 @@ func NetworkAWSDetailsSubnetAttributes() map[string]schema.Attribute {
 		"public_subnet_id": schema.StringAttribute{
 			Description: "AWS subnet ID. E.g. `subnet-0123456789abcdef0`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"eip": schema.StringAttribute{
 			Description: "Optional IP address of existing Elastic IP resource to assign to gateway in this subnet. E.g. `1.2.3.4`. One will be generated if unset.",
@@ -91,12 +101,18 @@ func NetworkAzureDetailsAttributes() map[string]schema.Attribute {
 		"vnet_id": schema.StringAttribute{
 			Description: "Azure VNet ID. E.g. `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"subnets": schema.ListNestedAttribute{
 			Description: "Azure subnet details. The specified subnets will receive gateways for monitoring or inspection.",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: NetworkAzureDetailsSubnetAttributes(),
+			},
+			Validators: []validator.List{
+				listvalidator.SizeAtLeast(1),
 			},
 		},
 	}
@@ -106,6 +122,9 @@ func NetworkAzureDetailsSubnetAttributes() map[string]schema.Attribute {
 		"public_subnet_id": schema.StringAttribute{
 			Description: "Azure subnet ID. E.g. `/subscriptions/{subscription-id}/resourceGroups/{resource-group-name}/providers/Microsoft.Network/virtualNetworks/{vnet-name}/subnets/{subnet-name}`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"availability_zone": schema.StringAttribute{
 			Description: "Azure availability zone. E.g. `1`.",
@@ -118,12 +137,18 @@ func NetworkGCPDetailsAttributes() map[string]schema.Attribute {
 		"vpc_id": schema.StringAttribute{
 			Description: "GCP VPC ID. E.g. `projects/myproject/global/networks/mynetwork`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"subnets": schema.ListNestedAttribute{
 			Description: "GCP Subnet Details. The specified subnets will receive gateways for monitoring or inspection.",
 			Required:    true,
 			NestedObject: schema.NestedAttributeObject{
 				Attributes: NetworkGCPDetailsSubnetAttributes(),
+			},
+			Validators: []validator.List{
+				listvalidator.SizeAtLeast(1),
 			},
 		},
 	}
@@ -133,10 +158,16 @@ func NetworkGCPDetailsSubnetAttributes() map[string]schema.Attribute {
 		"public_subnet_id": schema.StringAttribute{
 			Description: "GCP subnet ID specified in the cloud provider format. E.g. `projects/myproject/regions/us-central1/subnetworks/mysubnet`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 		"availability_zone": schema.StringAttribute{
 			Description: "GCP availability zone. E.g. `us-central1-a`.",
 			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.LengthAtLeast(1),
+			},
 		},
 	}
 }
@@ -148,6 +179,9 @@ func NetworkSchema() schema.Schema {
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Name of this network within Aviatrix Cloud. Values are of the form `fabrics/{fabric}/networks/{network}`. The `network` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.",
@@ -205,6 +239,9 @@ func NetworkSchema() schema.Schema {
 				Required:    true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
+				},
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
 				},
 			},
 		},

@@ -73,6 +73,9 @@ func NetworkInspectionSchema() schema.Schema {
 			"fabric": schema.StringAttribute{
 				Description: "Parent fabric resource name",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"name": schema.StringAttribute{
 				Description: "Name of this resource. Values are of the form `fabrics/{fabric}/networkInspections/{network_inspection}`. The `network_inspection` must be 6-30 characters in length and match the expression `[a-z][-a-z0-9]*[a-z0-9]`.",
@@ -85,6 +88,9 @@ func NetworkInspectionSchema() schema.Schema {
 			"network": schema.StringAttribute{
 				Description: "Name of the network resource to configure.",
 				Required:    true,
+				Validators: []validator.String{
+					stringvalidator.LengthAtLeast(1),
+				},
 			},
 			"egress": schema.SingleNestedAttribute{
 				Description: "Egress settings for this network.",
