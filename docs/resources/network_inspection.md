@@ -17,7 +17,7 @@ Configures routing for the specified network so that the traffic can be inspecte
 
 ### Required
 
-- `fabric` (String) Parent fabric resource name
+- `fabric` (String) Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.
 - `network` (String) Name of the network resource to configure.
 
 ### Optional

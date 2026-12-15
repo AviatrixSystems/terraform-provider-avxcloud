@@ -131,7 +131,7 @@ func DcfPolicyGroupSchema() schema.Schema {
 		Description: "Creates a policy group that represents a tree of firewall rules. A group may contain one or more rulesets or policy groups.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
-				Description: "Parent fabric resource name",
+				Description: "Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.LengthAtLeast(1),

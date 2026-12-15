@@ -71,7 +71,7 @@ func NetworkInspectionSchema() schema.Schema {
 		Description: "Configures routing for the specified network so that the traffic can be inspected.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
-				Description: "Parent fabric resource name",
+				Description: "Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.LengthAtLeast(1),

@@ -18,7 +18,7 @@ Registers a Cloud Service Provider network (VPC/VNet) with Aviatrix Cloud so tha
 ### Required
 
 - `cloud_account` (String) Name of the cloud account that contains this network.
-- `fabric` (String) Parent fabric resource name
+- `fabric` (String) Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.
 - `performance_class` (String) Performance class of the network. Determines the capacity of the network infrastructure. If not specified, the default performance class is SMALL. One of `NETWORK_PERFORMANCE_CLASS_LARGE`, `NETWORK_PERFORMANCE_CLASS_MEDIUM`, `NETWORK_PERFORMANCE_CLASS_SMALL`, `NETWORK_PERFORMANCE_CLASS_XLARGE`, `NETWORK_PERFORMANCE_CLASS_XSMALL`, `NETWORK_PERFORMANCE_CLASS_XXLARGE`.
 
 ### Optional

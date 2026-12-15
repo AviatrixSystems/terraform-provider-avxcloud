@@ -17,7 +17,7 @@ Registers a Cloud Service Provider account and associated access information wit
 
 ### Required
 
-- `fabric` (String) Parent fabric resource name
+- `fabric` (String) Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.
 - `tier` (String) Defines the posture of the cloud account. One of `CLOUD_ACCOUNT_TIER_PROTECTION`, `CLOUD_ACCOUNT_TIER_READ_ONLY`.
 
 ### Optional
@@ -117,4 +117,4 @@ Optional:
 
 Required:
 
-- `credential_json` (String) GCP service account JSON doc from Management Project.
+- `credential_json` (String, Sensitive) GCP service account JSON doc from Management Project.

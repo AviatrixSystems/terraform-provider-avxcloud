@@ -208,10 +208,6 @@ func (m *DcfRulesetRule) ToProto(ctx context.Context, diags *diag.Diagnostics) *
 	if !m.Logging.IsNull() && !m.Logging.IsUnknown() {
 		proto.Logging = m.Logging.ValueBool()
 	}
-	// Bool field: Watch
-	if !m.Watch.IsNull() && !m.Watch.IsUnknown() {
-		proto.Watch = m.Watch.ValueBool()
-	}
 	// Enum field: FlowAppRequirement
 	if !m.FlowAppRequirement.IsNull() && !m.FlowAppRequirement.IsUnknown() {
 		proto.FlowAppRequirement = configpb.DcfRuleset_Rule_FlowAppRequirement(configpb.DcfRuleset_Rule_FlowAppRequirement_value[m.FlowAppRequirement.ValueString()])
@@ -220,13 +216,13 @@ func (m *DcfRulesetRule) ToProto(ctx context.Context, diags *diag.Diagnostics) *
 	if !m.DecryptPolicy.IsNull() && !m.DecryptPolicy.IsUnknown() {
 		proto.DecryptPolicy = configpb.DcfRuleset_Rule_DecryptPolicy(configpb.DcfRuleset_Rule_DecryptPolicy_value[m.DecryptPolicy.ValueString()])
 	}
-	// Enum field: IntrusionSeverity
-	if !m.IntrusionSeverity.IsNull() && !m.IntrusionSeverity.IsUnknown() {
-		proto.IntrusionSeverity = configpb.DcfRuleset_Rule_IntrusionSeverity(configpb.DcfRuleset_Rule_IntrusionSeverity_value[m.IntrusionSeverity.ValueString()])
-	}
 	// Bool field: SystemResource
 	if !m.SystemResource.IsNull() && !m.SystemResource.IsUnknown() {
 		proto.SystemResource = m.SystemResource.ValueBool()
+	}
+	// Enum field: Enforcement
+	if !m.Enforcement.IsNull() && !m.Enforcement.IsUnknown() {
+		proto.Enforcement = configpb.DcfRuleset_Rule_Enforcement(configpb.DcfRuleset_Rule_Enforcement_value[m.Enforcement.ValueString()])
 	}
 
 	return proto
@@ -322,12 +318,6 @@ func (m *DcfRulesetRule) FromProto(ctx context.Context, proto *configpb.DcfRules
 	} else if !m.Logging.IsNull() {
 		m.Logging = types.BoolValue(false)
 	}
-	// Bool field: Watch
-	if proto.GetWatch() != false {
-		m.Watch = types.BoolValue(proto.GetWatch())
-	} else if !m.Watch.IsNull() {
-		m.Watch = types.BoolValue(false)
-	}
 	// Enum field: FlowAppRequirement
 	if proto.GetFlowAppRequirement() != 0 {
 		m.FlowAppRequirement = types.StringValue(proto.GetFlowAppRequirement().String())
@@ -340,17 +330,17 @@ func (m *DcfRulesetRule) FromProto(ctx context.Context, proto *configpb.DcfRules
 	} else if !m.DecryptPolicy.IsNull() {
 		m.DecryptPolicy = types.StringNull()
 	}
-	// Enum field: IntrusionSeverity
-	if proto.GetIntrusionSeverity() != 0 {
-		m.IntrusionSeverity = types.StringValue(proto.GetIntrusionSeverity().String())
-	} else if !m.IntrusionSeverity.IsNull() {
-		m.IntrusionSeverity = types.StringNull()
-	}
 	// Bool field: SystemResource
 	if proto.GetSystemResource() != false {
 		m.SystemResource = types.BoolValue(proto.GetSystemResource())
 	} else {
 		m.SystemResource = types.BoolValue(false)
+	}
+	// Enum field: Enforcement
+	if proto.GetEnforcement() != 0 {
+		m.Enforcement = types.StringValue(proto.GetEnforcement().String())
+	} else if !m.Enforcement.IsNull() {
+		m.Enforcement = types.StringNull()
 	}
 }
 
@@ -405,11 +395,10 @@ func DcfRulesetRuleAttrTypes() map[string]attr.Type {
 		"web_groups":           types.ListType{ElemType: types.StringType},
 		"port_ranges":          types.ListType{ElemType: types.ObjectType{AttrTypes: DcfRulesetRulePortRangeAttrTypes()}},
 		"logging":              types.BoolType,
-		"watch":                types.BoolType,
 		"flow_app_requirement": types.StringType,
 		"decrypt_policy":       types.StringType,
-		"intrusion_severity":   types.StringType,
 		"system_resource":      types.BoolType,
+		"enforcement":          types.StringType,
 	}
 }
 

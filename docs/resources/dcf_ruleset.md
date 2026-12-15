@@ -18,7 +18,7 @@ Creates a list of DCF firewall rules. Must be linked to a policy group before ha
 ### Required
 
 - `display_name` (String) Display name for this resource.
-- `fabric` (String) Parent fabric resource name
+- `fabric` (String) Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.
 - `rules` (Attributes List) Firewall rules. (see [below for nested schema](#nestedatt--rules))
 
 ### Optional
@@ -38,6 +38,7 @@ Required:
 - `action` (String) Action to perform on match. One of `ACTION_CONTINUE`, `ACTION_DENY`, `ACTION_INTRUSION_DETECTION_CONTINUE`, `ACTION_INTRUSION_DETECTION_PERMIT`, `ACTION_INTRUSION_PREVENTION_CONTINUE`, `ACTION_INTRUSION_PREVENTION_PERMIT`, `ACTION_PERMIT`.
 - `display_name` (String) Display name for this rule.
 - `dst_groups` (List of String) Destination smart group resource names. Must be of the form `fabrics/{fabric}/smartGroups/{uuid}`.
+- `enforcement` (String) How the rule is applied to matching traffic. One of `ENFORCEMENT_DISABLE`, `ENFORCEMENT_ENFORCE`, `ENFORCEMENT_MONITOR`.
 - `priority` (Number) Rule priority. A lower value means higher priority.
 - `protocol` (String) IP Protocol. One of `PROTOCOL_ICMP`, `PROTOCOL_TCP`, `PROTOCOL_UDP`.
 - `src_groups` (List of String) Source smart group resource names. Must be of the form `fabrics/{fabric}/smartGroups/{uuid}`.
@@ -46,11 +47,9 @@ Optional:
 
 - `decrypt_policy` (String) One of `DECRYPT_POLICY_ALLOWED`, `DECRYPT_POLICY_NOT_ALLOWED`.
 - `flow_app_requirement` (String) One of `FLOW_APP_REQUIREMENT_NOT_TLS_REQUIRED`, `FLOW_APP_REQUIREMENT_TLS_REQUIRED`.
-- `intrusion_severity` (String) One of `INTRUSION_SEVERITY_ALL`, `INTRUSION_SEVERITY_CRITICAL`, `INTRUSION_SEVERITY_INFORMATIONAL`, `INTRUSION_SEVERITY_MAJOR`, `INTRUSION_SEVERITY_MINOR`.
 - `logging` (Boolean)
 - `port_ranges` (Attributes List) TCP or UDP port range. (see [below for nested schema](#nestedatt--rules--port_ranges))
 - `uuid` (String) UUID of rule, set by the system. Must be supplied when updating an existing rule entry.
-- `watch` (Boolean) When true, packets are logged, but the action is not applied.
 - `web_groups` (List of String) Optional web group resource names to filter traffic. Must be of the form `fabrics/{fabric}/webGroups/{uuid}`.
 
 Read-Only:

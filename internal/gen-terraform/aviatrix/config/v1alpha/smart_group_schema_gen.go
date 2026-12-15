@@ -202,7 +202,7 @@ func SmartGroupSchema() schema.Schema {
 		Description: "Defines a group of cloud resources (e.g. VMs, VPCs, subnets) that are used to select the source or destination of a firewall rules.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
-				Description: "Parent fabric resource name",
+				Description: "Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.LengthAtLeast(1),

@@ -18,7 +18,7 @@ Defines a group with a selector for web endpoints that may be used to control th
 ### Required
 
 - `display_name` (String) Display name for this resource.
-- `fabric` (String) Parent fabric resource name
+- `fabric` (String) Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.
 - `selector` (Attributes) Traffic selector. (see [below for nested schema](#nestedatt--selector))
 
 ### Read-Only

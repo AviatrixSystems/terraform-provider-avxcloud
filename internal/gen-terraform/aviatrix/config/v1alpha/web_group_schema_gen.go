@@ -66,7 +66,7 @@ func WebGroupSchema() schema.Schema {
 		Description: "Defines a group with a selector for web endpoints that may be used to control the targets of a firewall rule.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
-				Description: "Parent fabric resource name",
+				Description: "Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.LengthAtLeast(1),

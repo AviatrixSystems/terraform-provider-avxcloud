@@ -230,6 +230,7 @@ func GCPAccountDetailsInlineCredentialsAttributes() map[string]schema.Attribute 
 		"credential_json": schema.StringAttribute{
 			Description: "GCP service account JSON doc from Management Project.",
 			Required:    true,
+			Sensitive:   true,
 			Validators: []validator.String{
 				stringvalidator.LengthAtLeast(1),
 			},
@@ -242,7 +243,7 @@ func CloudAccountSchema() schema.Schema {
 		Description: "Registers a Cloud Service Provider account and associated access information with Aviatrix Cloud.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
-				Description: "Parent fabric resource name",
+				Description: "Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.LengthAtLeast(1),

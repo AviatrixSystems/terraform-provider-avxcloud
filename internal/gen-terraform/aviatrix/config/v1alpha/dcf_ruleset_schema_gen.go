@@ -37,11 +37,10 @@ type DcfRulesetRule struct {
 	WebGroups          types.List   `tfsdk:"web_groups"`
 	PortRanges         types.List   `tfsdk:"port_ranges"`
 	Logging            types.Bool   `tfsdk:"logging"`
-	Watch              types.Bool   `tfsdk:"watch"`
 	FlowAppRequirement types.String `tfsdk:"flow_app_requirement"`
 	DecryptPolicy      types.String `tfsdk:"decrypt_policy"`
-	IntrusionSeverity  types.String `tfsdk:"intrusion_severity"`
 	SystemResource     types.Bool   `tfsdk:"system_resource"`
+	Enforcement        types.String `tfsdk:"enforcement"`
 }
 
 type DcfRulesetRulePortRange struct {
@@ -128,10 +127,6 @@ func DcfRulesetRuleAttributes() map[string]schema.Attribute {
 			Description: "",
 			Optional:    true,
 		},
-		"watch": schema.BoolAttribute{
-			Description: "When true, packets are logged, but the action is not applied.",
-			Optional:    true,
-		},
 		"flow_app_requirement": schema.StringAttribute{
 			Description: "One of `FLOW_APP_REQUIREMENT_NOT_TLS_REQUIRED`, `FLOW_APP_REQUIREMENT_TLS_REQUIRED`.",
 			Optional:    true,
@@ -152,22 +147,20 @@ func DcfRulesetRuleAttributes() map[string]schema.Attribute {
 				),
 			},
 		},
-		"intrusion_severity": schema.StringAttribute{
-			Description: "One of `INTRUSION_SEVERITY_ALL`, `INTRUSION_SEVERITY_CRITICAL`, `INTRUSION_SEVERITY_INFORMATIONAL`, `INTRUSION_SEVERITY_MAJOR`, `INTRUSION_SEVERITY_MINOR`.",
-			Optional:    true,
-			Validators: []validator.String{
-				stringvalidator.OneOf(
-					"INTRUSION_SEVERITY_CRITICAL",
-					"INTRUSION_SEVERITY_MAJOR",
-					"INTRUSION_SEVERITY_MINOR",
-					"INTRUSION_SEVERITY_INFORMATIONAL",
-					"INTRUSION_SEVERITY_ALL",
-				),
-			},
-		},
 		"system_resource": schema.BoolAttribute{
 			Description: "Whether this rule is a system resource. System resources are not user editable.",
 			Computed:    true,
+		},
+		"enforcement": schema.StringAttribute{
+			Description: "How the rule is applied to matching traffic. One of `ENFORCEMENT_DISABLE`, `ENFORCEMENT_ENFORCE`, `ENFORCEMENT_MONITOR`.",
+			Required:    true,
+			Validators: []validator.String{
+				stringvalidator.OneOf(
+					"ENFORCEMENT_ENFORCE",
+					"ENFORCEMENT_MONITOR",
+					"ENFORCEMENT_DISABLE",
+				),
+			},
 		},
 	}
 }
@@ -189,7 +182,7 @@ func DcfRulesetSchema() schema.Schema {
 		Description: "Creates a list of DCF firewall rules. Must be linked to a policy group before having an effect.",
 		Attributes: map[string]schema.Attribute{
 			"fabric": schema.StringAttribute{
-				Description: "Parent fabric resource name",
+				Description: "Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.",
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.LengthAtLeast(1),

@@ -18,7 +18,7 @@ Creates a policy group that represents a tree of firewall rules. A group may con
 ### Required
 
 - `display_name` (String) Display name for this resource.
-- `fabric` (String) Parent fabric resource name
+- `fabric` (String) Parent fabric resource name.  For example, `fabrics/fb-8d302bb0a21cb3b98db66dc3`.
 - `sub_policies` (Attributes List) List of sub-policies. These policies will be nested within this policy group. (see [below for nested schema](#nestedatt--sub_policies))
 
 ### Optional
